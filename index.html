@@ -1,1 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brew Crew | Artisan Café & Live Recipe Finder</title>
 
+  <!-- Google Fonts (matches styles.css) -->
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://jsdelivr.net" rel="stylesheet" />
+
+  <!-- Brew Crew Global Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Shared Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-dark brew-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand brand-lockup" href="index.html">
+        <span class="brand-mark">BC</span>
+        <span>
+          Brew <span class="brand-accent">Crew</span>
+          <small>CAFE &amp; KITCHEN</small>
+        </span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#brewNav" aria-controls="brewNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="brewNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="search.html">Menu Search</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="members.html">Our Team</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+          <li class="nav-item ms-lg-2">
+            <a class="btn btn-nav" href="search.html">Explore Recipes</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6 hero-copy">
+            <div class="eyebrow">
+              <span class="eyebrow-line"></span>
+              <span>SMALL-BATCH ROASTS &amp; BAKERY</span>
+            </div>
+            <h1>Crafted coffee meets <em>live</em> culinary inspiration.</h1>
+            <p class="hero-lead">
+              Welcome to Brew Crew—a modern neighborhood café experience. Browse our seasonal menu, explore live pastry and meal recipes powered by TheMealDB API, or reach out to our team.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="search.html" class="btn-primary-brew text-decoration-none">Search Live Menu &rarr;</a>
+              <a href="#visit-hours" class="btn-outline-brew text-decoration-none">Visit &amp; Hours</a>
+            </div>
+            <div class="hero-note">
+              <span class="note-star">&#9733;</span>
+              <span>Powered by live API data for real-time ingredient &amp; dish discovery.</span>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="hero-photo-wrap">
+              <img
+                src="https://unsplash.com"
+                alt="Freshly poured latte art next to warm café pastries"
+                class="hero-photo"
+              />
+              <div class="photo-stamp">
+                <span>EST. 2026</span>
+                <strong>Fresh Daily</strong>
+              </div>
+              <div class="photo-caption">
+                <span class="caption-dot"></span>
+                <span>Signature Espresso &amp; House Pastries</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlights Strip -->
+    <section class="highlights-strip">
+      <div class="container">
+        <div class="row g-3 text-center">
+          <div class="col-md-4">
+            <div class="highlight-item">
+              <span class="highlight-icon">&#9749;</span>
+              <span>Ethically Sourced Single-Origin Beans</span>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="highlight-item">
+              <span class="highlight-icon">&#129360;</span>
+              <span>Scratch-Baked Morning Pastries</span>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="highlight-item">
+              <span class="highlight-icon">&#128269;</span>
+              <span>Real-Time Recipe &amp; Ingredient Lookup</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="story-section section-padding">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <div class="story-image-frame">
+              <img
+                src="https://unsplash.com"
+                alt="Warm wooden café interior with natural light"
+              />
+              <div class="image-label">Richmond, VA Flagship</div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="eyebrow">
+              <span class="eyebrow-line"></span>
+              <span>OUR STORY</span>
+            </div>
+            <h2 class="section-title">A digital café built for <em>curious</em> food lovers.</h2>
+            <p class="section-copy mb-3">
+              Brew Crew started as a student-led web project combining warm hospitality with modern web technology. Whether you are stopping in for an oat-milk cortado or searching for tonight's dessert inspiration, our platform connects you directly to real culinary data.
+            </p>
+            <p class="section-copy">
+              Use our interactive search portal to filter dishes by ingredient or keyword and view full preparation details on the spot.
+            </p>
+            <a href="members.html" class="text-link">Meet the team behind Brew Crew &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section section-padding">
+      <div class="container">
+        <div class="section-heading text-center mx-auto mb-5">
+          <div class="eyebrow justify-content-center">
+            <span class="eyebrow-line"></span>
+            <span>WHAT WE OFFER</span>
+            <span class="eyebrow-line"></span>
+          </div>
+          <h2 class="section-title">Explore our <em>interactive</em> features</h2>
+          <p class="section-copy">
+            Navigate across our multi-page web application to search live dishes, meet our developers, or send us a message.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="service-card h-100">
+              <img
+                src="https://unsplash.com"
+                alt="Specialty espresso drinks"
+              />
+              <div class="service-card-body">
+                <div class="service-number">01 / LIVE API SEARCH</div>
+                <h3>Menu &amp; Recipe Finder</h3>
+                <p>Query TheMealDB API by keyword or main ingredient to view live photos, categories, and instructions.</p>
+                <a href="search.html" class="text-link">Open Search &rarr;</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="service-card h-100">
+              <img
+                src="https://unsplash.com"
+                alt="Freshly baked croissants and tarts"
+              />
+              <div class="service-card-body">
+                <div class="service-number">02 / COLLABORATIVE TEAM</div>
+                <h3>Meet the Crew</h3>
+                <p>Learn about the five VCU INFO 202 designers, developers, and testers who built this application.</p>
+                <a href="members.html" class="text-link">View Members &rarr;</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="service-card h-100">
+              <img
+                src="https://unsplash.com"
+                alt="Cozy café table setting"
+              />
+              <div class="service-card-body">
+                <div class="service-number">03 / GUEST FEEDBACK</div>
+                <h3>Direct Contact Portal</h3>
+                <p>Have a catering inquiry or recipe request? Send us a validated message through our Contact page.</p>
+                <a href="contact.html" class="text-link">Contact Us &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit & Hours Section -->
+    <section id="visit-hours" class="visit-section section-padding">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <div class="eyebrow">
+              <span class="eyebrow-line"></span>
+              <span>PLAN YOUR VISIT</span>
+            </div>
+            <h2 class="section-title">Drop by for a cup or <em>browse</em> from anywhere.</h2> 
