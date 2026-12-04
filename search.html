@@ -20,7 +20,7 @@
 </head>
 <body>
 
-<!-- Navigation Bar -->
+<!-- navigation bar -->
     <nav class="navbar navbar-expand-lg navbar-dark brew-navbar sticky-top">
         <div class="container">
             <a class="navbar-brand brand-lockup" href="index.html">
@@ -60,10 +60,10 @@
         </div>
     </nav>
 
-<!-- Main Content -->
+<!-- main content -->
     <main id="main-content">
 
-<!-- Page Introduction -->
+<!-- page introduction -->
     <section class="page-hero">
         <div class="container">
             <div class="eyebrow">
@@ -78,7 +78,7 @@
                 </p>
             </div>
         </section>
-<!-- Search Section -->
+<!-- search section -->
         <section class="content-section">
             <div class="container">
                 <div class="brew-card mb-5">
@@ -86,108 +86,120 @@
                     <p class="text-muted mb-4">
                         Enter a dish or ingredient to explore our recipe collection.
                     </p>
-<!-- Search Form -->
-        <form id="search-form">
-        <div class="row g-3">
-
-<!-- Search Type -->
-    <div class="col-md-3">
-        <label for="search-type" class="form-label">
-            Search By
-        </label>
+<!-- search form -->
+<form id="search-form">
+    <div class="row g-3">
+        <!-- Search Type -->
+        <div class="col-md-3">
+            <label for="search-type" class="form-label">
+                Search By
+            </label>
             <select id="search-type" class="form-select">
                 <option value="name">Food Name</option>
-                    <option value="ingredient">Ingredient</option>
-                        </select>
-                            </div>
-                            <!-- Search Input -->
-                            <div class="col-md-7">
+                <option value="ingredient">Ingredient</option>
+            </select>
+        </div>
+        <!-- search input -->
+        <div class="col-md-7">
+            <label for="search-input" class="form-label">
+                Enter Your Search
+            </label>
+            <input
+                type="text"
+                id="search-input"
+                class="form-control"
+                placeholder="Example: Chocolate cake, Chicken alfredo..."
+                required
+            >
+        </div>
+        <!-- search button -->
+        <div class="col-md-2 d-flex align-items-end">
+            <button type="submit" class="btn-primary-brew w-100">
+                Search
+            </button>
+        </div>
+    </div>
+</form>
+</div>
 
-                                <label for="search-input" class="form-label">
-                                    Enter Your Search
-                                </label>
-
-                                <input
-                                    type="text"
-                                    id="search-input"
-                                    class="form-control"
-                                    placeholder="Example: Chocolate cake..."
-                                    required
-                                >
-                            </div>
-
-                            <!-- Search Button -->
-                            <div class="col-md-2 d-flex align-items-end">
-
-                                <button type="submit" class="btn-primary-brew w-100">
-                                    Search
-                                </button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-
-<!-- Search Results -->
-    <section id="results-section">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h2 class="section-title">Search Results</h2>
-            </div>
-
-<!-- Loading and Error Messages -->
-            <p id="status-message" class="text-muted" role="status" aria-live="polite">
-                Search for a meal or ingredient to see results.
-                </p>
-
-<!-- Results Will Appear Here -->
-                    <div id="results-container" class="row g-4">
-                    </div>
-                </section>
-            </div>
-        </section>
-    </main>
+<!-- search results -->
+<section id="results-section">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="section-title">Search Results</h2>
+    </div>
+    <!-- loading and error messages -->
+    <p id="status-message" class="text-muted" role="status" aria-live="polite">
+        Search for a meal or ingredient to see results.
+    </p>
+    <!-- results will appear here -->
+    <div id="results-container" class="row g-4">
+    </div>
+</section>
+</div>
+</section>
+</main>
 <!-- Footer -->
-    <footer class="brew-footer">
-        <div class="container">
-            <div class="row g-4">
-                <div class="col-md-6">
-                    <div class="brand-lockup footer-brand">
-                        <span class="brand-mark">BC</span>
-                        <span>
-                            Brew <span class="brand-accent">Crew</span>
-                            <small>CAFE &amp; KITCHEN</small>
-                        </span>
-                    </div>
-                    <p class="footer-tagline">
-                        Crafted coffee meets culinary inspiration.
-                    </p>
+<footer class="brew-footer">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="brand-lockup footer-brand">
+                    <span class="brand-mark">BC</span>
+                    <span>
+                        Brew <span class="brand-accent">Crew</span>
+                        <small>CAFE &amp; KITCHEN</small>
+                    </span>
                 </div>
-                <div class="col-md-3">
-                    <h3 class="footer-heading">Explore</h3>
-                    <ul class="footer-links">
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="search.html">Menu Search</a></li>
-                        <li><a href="members.html">Our Team</a></li>
-                        <li><a href="contact.html">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="col-md-3">
-                    <h3 class="footer-heading">Our Kitchen</h3>
-                    <p class="footer-small">
-                        Discover recipes, explore ingredients,
-                        and find your next favorite dish.
-                    </p>
-                </div>
+                <p class="footer-tagline">
+                    Crafted coffee meets culinary inspiration.
+                </p>
             </div>
-            <div class="footer-bottom">
-                <span>&copy; 2026 Brew Crew. All rights reserved.</span>
-                <span>Powered by <span>TheMealDB API</span></span>
+
+            <div class="col-md-3">
+                <h3 class="footer-heading">Explore</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="search.html">Menu Search</a></li>
+                    <li><a href="members.html">Our Team</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-3">
+                <h3 class="footer-heading">Our Kitchen</h3>
+                <p class="footer-small">
+                    Discover recipes, explore ingredients,
+                    and find your next favorite dish.
+                </p>
             </div>
         </div>
-    </footer>
-    <!-- Bootstrap JavaScript -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-    <!-- Our Search API JavaScript -->
-    <script src="search-api.js" defer></script>
+        <div class="footer-bottom">
+            <span>&copy; 2026 Brew Crew. All rights reserved.</span>
+            <span>Powered by <span>TheMealDB API</span></span>
+        </div>
+    </div>
+</footer>
+
+<!-- bootstrap javaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- our search API JavaScript -->
+<script src="search-api.js" defer></script>
+
+<!-- change search example based on search type -->
+<script>
+    const searchType = document.getElementById("search-type");
+    const searchInput = document.getElementById("search-input");
+
+    searchType.addEventListener("change", function () {
+        if (searchType.value === "name") {
+            searchInput.placeholder = "Example: Chocolate cake, Chicken alfredo...";
+        } else {
+            searchInput.placeholder = "Example: Chicken, Cocoa, Rice...";
+        }
+    });
+</script>
+
 </body>
 </html>
