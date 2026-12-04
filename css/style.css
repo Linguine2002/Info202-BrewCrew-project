@@ -1,0 +1,253 @@
+
+/* Website Colors */
+:root {
+    --coffee: #4b3027;
+    --coffee-dark: #2d1d19;
+    --caramel: #bd8152;
+    --cream: #fbf7f0;
+    --cream-deep: #f1e7d9;
+    --ink: #302824;
+    --muted: #766b64;
+}
+
+/* General Styling */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: "DM Sans", sans-serif;
+}
+
+/* Navigation Bar */
+.navbar {
+    background: var(--coffee-dark);
+    box-shadow: 0 3px 18px rgba(35, 20, 15, .15);
+}
+
+.navbar-brand {
+    color: #fff !important;
+    font-family: "Playfair Display", serif;
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: .3px;
+}
+
+.navbar-brand span {
+    color: #e5b98f;
+}
+
+.navbar .nav-link {
+    color: rgba(255,255,255,.82);
+    font-weight: 600;
+    padding: .6rem .9rem !important;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus,
+.navbar .nav-link.active {
+    color: #f0c99f;
+}
+
+/* Hero Section */
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: 5.2rem 1rem 4.7rem;
+    text-align: center;
+    color: #fff;
+
+    background:
+        radial-gradient(circle at 12% 20%,
+        rgba(218, 169, 119, .25), transparent 27%),
+        radial-gradient(circle at 88% 75%,
+        rgba(218, 169, 119, .18), transparent 25%),
+        linear-gradient(135deg, #35221c, #684532);
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+    right: -95px;
+    top: -125px;
+}
+
+.eyebrow {
+    color: #e9c39f;
+    text-transform: uppercase;
+    letter-spacing: .2em;
+    font-size: .76rem;
+    font-weight: 700;
+}
+
+.hero h1 {
+    margin: .75rem 0 1rem;
+    font-family: "Playfair Display", serif;
+    font-size: clamp(2.5rem, 6vw, 4.2rem);
+    font-weight: 700;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: rgba(255,255,255,.83);
+    font-size: 1.08rem;
+    line-height: 1.75;
+}
+
+/* Team Section */
+.team-section {
+    padding: 4.5rem 0 5rem;
+}
+
+.section-heading {
+    margin-bottom: .55rem;
+    color: var(--coffee);
+    font-family: "Playfair Display", serif;
+    font-weight: 700;
+}
+
+.section-subtitle {
+    max-width: 650px;
+    margin: 0 auto;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* Profile Cards */
+.team-card {
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid rgba(75, 48, 39, .09);
+    border-radius: 1.15rem;
+    background: #fff;
+    box-shadow: 0 8px 26px rgba(64, 42, 30, .07);
+    transition: transform .22s ease,
+                box-shadow .22s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 34px rgba(64, 42, 30, .13);
+}
+
+/* Profile Pictures */
+.photo-wrap {
+    position: relative;
+    height: 225px;
+    overflow: hidden;
+    background: var(--cream-deep);
+}
+
+.profile-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform .35s ease;
+}
+
+.team-card:hover .profile-photo {
+    transform: scale(1.045);
+}
+
+/* Card Content */
+.card-body {
+    display: flex;
+    flex-direction: column;
+    padding: 1.45rem;
+}
+
+.member-name {
+    margin-bottom: .35rem;
+    color: var(--coffee-dark);
+    font-family: "Playfair Display", serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+}
+
+/* Role Labels */
+.role {
+    display: inline-block;
+    align-self: flex-start;
+    margin: .25rem 0 1rem;
+    padding: .4rem .7rem;
+    border-radius: 999px;
+    background: #f4e9dc;
+    color: #70472f;
+    font-size: .76rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* Biography Text */
+.bio {
+    margin: 0;
+    color: #625852;
+    font-size: .94rem;
+    line-height: 1.75;
+}
+
+/* Bottom Team Message */
+.team-note {
+    margin-top: 3rem;
+    padding: 1.4rem;
+    border: 1px solid #ead9c6;
+    border-radius: 1rem;
+    background: #f6eee4;
+    color: #665347;
+    text-align: center;
+    line-height: 1.7;
+}
+
+/* Footer */
+footer {
+    padding: 1.6rem 1rem;
+    background: var(--coffee-dark);
+    color: rgba(255,255,255,.75);
+    text-align: center;
+    font-size: .9rem;
+}
+
+footer strong {
+    color: #f0c99f;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 575.98px) {
+
+    .hero {
+        padding: 4rem 1.1rem 3.6rem;
+    }
+
+    .team-section {
+        padding: 3.2rem 0 3.8rem;
+    }
+
+    .photo-wrap {
+        height: 245px;
+    }
+
+    .card-body {
+        padding: 1.25rem;
+    }
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
