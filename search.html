@@ -1,236 +1,394 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Brew Crew | Artisan Café & Live Recipe Finder</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- Google Fonts (matches styles.css) -->
-  <link rel="preconnect" href="https://googleapis.com" />
-  <link rel="preconnect" href="https://gstatic.com" crossorigin />
-  <link href="https://googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+    <title>Menu Search | Brew Crew</title>
 
-  <!-- Bootstrap 5 CSS -->
-  <link href="https://jsdelivr.net" rel="stylesheet" />
+<!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
 
-  <!-- Brew Crew Global Stylesheet -->
-  <link rel="stylesheet" href="css/styles.css" />
+<!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Brew Crew Stylesheet -->
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Shared Navigation Bar -->
-  <nav class="navbar navbar-expand-lg navbar-dark brew-navbar sticky-top">
-    <div class="container">
-      <a class="navbar-brand brand-lockup" href="index.html">
-        <span class="brand-mark">BC</span>
-        <span>
-          Brew <span class="brand-accent">Crew</span>
-          <small>CAFE &amp; KITCHEN</small>
-        </span>
-      </a>
+<!-- navigation bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark brew-navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand brand-lockup" href="index.html">
+                <span class="brand-mark">BC</span>
+                <span>
+                    Brew <span class="brand-accent">Crew</span>
+                    <small>CAFE &amp; KITCHEN</small>
+                </span>
+            </a>
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#brewNav"
+                aria-controls="brewNav"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="brewNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="search.html">Menu Search</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="members.html">Our Team</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <a class="btn btn-nav" href="search.html">Explore Recipes</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
 
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#brewNav" aria-controls="brewNav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
+<!-- main content -->
+    <main id="main-content">
 
-      <div class="collapse navbar-collapse" id="brewNav">
-        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-          <li class="nav-item">
-            <a class="nav-link active" aria-current="page" href="index.html">Home</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="search.html">Menu Search</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="members.html">Our Team</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="contact.html">Contact</a>
-          </li>
-          <li class="nav-item ms-lg-2">
-            <a class="btn btn-nav" href="search.html">Explore Recipes</a>
-          </li>
-        </ul>
-      </div>
+<!-- page introduction -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="eyebrow">
+                <span class="eyebrow-line"></span>
+                <span>EXPLORE OUR MENU</span>
+                </div>
+                <h1>Find Your Next <em>Favorite</em> Dish.</h1>
+                <p>
+                    Looking for something delicious? Search our recipe
+                    collection by food name or ingredient and discover
+                    new meals, desserts, and pastries.
+                </p>
+            </div>
+        </section>
+<!-- search section -->
+        <section class="content-section">
+            <div class="container">
+                <div class="brew-card mb-5">
+                    <h2 class="mb-3">What Are You Craving?</h2>
+                    <p class="text-muted mb-4">
+                        Enter a dish or ingredient to explore our recipe collection.
+                    </p>
+<!-- search form -->
+<form id="search-form">
+    <div class="row g-3">
+        <!-- Search Type -->
+        <div class="col-md-3">
+            <label for="search-type" class="form-label">
+                Search By
+            </label>
+            <select id="search-type" class="form-select">
+                <option value="name">Food Name</option>
+                <option value="ingredient">Ingredient</option>
+            </select>
+        </div>
+        <!-- search input -->
+        <div class="col-md-7">
+            <label for="search-input" class="form-label">
+                Enter Your Search
+            </label>
+            <input
+                type="text"
+                id="search-input"
+                class="form-control"
+                placeholder="Example: Chocolate cake..."
+                required
+            >
+        </div>
+        <!-- search button -->
+        <div class="col-md-2 d-flex align-items-end">
+            <button type="submit" class="btn-primary-brew w-100">
+                Search
+            </button>
+        </div>
     </div>
-  </nav>
+</form>
+</div>
 
-  <!-- Main Content -->
-  <main id="main-content">
-    <!-- Hero Section -->
-    <section class="hero-section">
-      <div class="container">
-        <div class="row align-items-center g-5">
-          <div class="col-lg-6 hero-copy">
-            <div class="eyebrow">
-              <span class="eyebrow-line"></span>
-              <span>SMALL-BATCH ROASTS &amp; BAKERY</span>
-            </div>
-            <h1>Crafted coffee meets <em>live</em> culinary inspiration.</h1>
-            <p class="hero-lead">
-              Welcome to Brew Crew—a modern neighborhood café experience. Browse our seasonal menu, explore live pastry and meal recipes powered by TheMealDB API, or reach out to our team.
-            </p>
-            <div class="d-flex flex-wrap gap-3">
-              <a href="search.html" class="btn-primary-brew text-decoration-none">Search Live Menu &rarr;</a>
-              <a href="#visit-hours" class="btn-outline-brew text-decoration-none">Visit &amp; Hours</a>
-            </div>
-            <div class="hero-note">
-              <span class="note-star">&#9733;</span>
-              <span>Powered by live API data for real-time ingredient &amp; dish discovery.</span>
-            </div>
-          </div>
-
-          <div class="col-lg-6">
-            <div class="hero-photo-wrap">
-              <img
-                src="https://unsplash.com"
-                alt="Freshly poured latte art next to warm café pastries"
-                class="hero-photo"
-              />
-              <div class="photo-stamp">
-                <span>EST. 2026</span>
-                <strong>Fresh Daily</strong>
-              </div>
-              <div class="photo-caption">
-                <span class="caption-dot"></span>
-                <span>Signature Espresso &amp; House Pastries</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Highlights Strip -->
-    <section class="highlights-strip">
-      <div class="container">
-        <div class="row g-3 text-center">
-          <div class="col-md-4">
-            <div class="highlight-item">
-              <span class="highlight-icon">&#9749;</span>
-              <span>Ethically Sourced Single-Origin Beans</span>
-            </div>
-          </div>
-          <div class="col-md-4">
-            <div class="highlight-item">
-              <span class="highlight-icon">&#129360;</span>
-              <span>Scratch-Baked Morning Pastries</span>
-            </div>
-          </div>
-          <div class="col-md-4">
-            <div class="highlight-item">
-              <span class="highlight-icon">&#128269;</span>
-              <span>Real-Time Recipe &amp; Ingredient Lookup</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Story Section -->
-    <section class="story-section section-padding">
-      <div class="container">
-        <div class="row align-items-center g-5">
-          <div class="col-lg-6">
-            <div class="story-image-frame">
-              <img
-                src="https://unsplash.com"
-                alt="Warm wooden café interior with natural light"
-              />
-              <div class="image-label">Richmond, VA Flagship</div>
-            </div>
-          </div>
-
-          <div class="col-lg-6">
-            <div class="eyebrow">
-              <span class="eyebrow-line"></span>
-              <span>OUR STORY</span>
-            </div>
-            <h2 class="section-title">A digital café built for <em>curious</em> food lovers.</h2>
-            <p class="section-copy mb-3">
-              Brew Crew started as a student-led web project combining warm hospitality with modern web technology. Whether you are stopping in for an oat-milk cortado or searching for tonight's dessert inspiration, our platform connects you directly to real culinary data.
-            </p>
-            <p class="section-copy">
-              Use our interactive search portal to filter dishes by ingredient or keyword and view full preparation details on the spot.
-            </p>
-            <a href="members.html" class="text-link">Meet the team behind Brew Crew &rarr;</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Services Section -->
-    <section class="services-section section-padding">
-      <div class="container">
-        <div class="section-heading text-center mx-auto mb-5">
-          <div class="eyebrow justify-content-center">
-            <span class="eyebrow-line"></span>
-            <span>WHAT WE OFFER</span>
-            <span class="eyebrow-line"></span>
-          </div>
-          <h2 class="section-title">Explore our <em>interactive</em> features</h2>
-          <p class="section-copy">
-            Navigate across our multi-page web application to search live dishes, meet our developers, or send us a message.
-          </p>
-        </div>
-
+<!-- search results -->
+<section id="results-section">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="section-title">Search Results</h2>
+    </div>
+    <!-- loading and error messages -->
+    <p id="status-message" class="text-muted" role="status" aria-live="polite">
+        Search for a meal or ingredient to see results.
+    </p>
+    <!-- results will appear here -->
+    <div id="results-container" class="row g-4">
+    </div>
+</section>
+</div>
+</section>
+</main>
+<!-- footer -->
+<footer class="brew-footer">
+    <div class="container">
         <div class="row g-4">
-          <div class="col-md-4">
-            <div class="service-card h-100">
-              <img
-                src="https://unsplash.com"
-                alt="Specialty espresso drinks"
-              />
-              <div class="service-card-body">
-                <div class="service-number">01 / LIVE API SEARCH</div>
-                <h3>Menu &amp; Recipe Finder</h3>
-                <p>Query TheMealDB API by keyword or main ingredient to view live photos, categories, and instructions.</p>
-                <a href="search.html" class="text-link">Open Search &rarr;</a>
-              </div>
+            <div class="col-md-6">
+                <div class="brand-lockup footer-brand">
+                    <span class="brand-mark">BC</span>
+                    <span>
+                        Brew <span class="brand-accent">Crew</span>
+                        <small>CAFE &amp; KITCHEN</small>
+                    </span>
+                </div>
+                <p class="footer-tagline">
+                    Crafted coffee meets culinary inspiration.
+                </p>
             </div>
-          </div>
-
-          <div class="col-md-4">
-            <div class="service-card h-100">
-              <img
-                src="https://unsplash.com"
-                alt="Freshly baked croissants and tarts"
-              />
-              <div class="service-card-body">
-                <div class="service-number">02 / COLLABORATIVE TEAM</div>
-                <h3>Meet the Crew</h3>
-                <p>Learn about the five VCU INFO 202 designers, developers, and testers who built this application.</p>
-                <a href="members.html" class="text-link">View Members &rarr;</a>
-              </div>
+            <div class="col-md-3">
+                <h3 class="footer-heading">Explore</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="search.html">Menu Search</a></li>
+                    <li><a href="members.html">Our Team</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
             </div>
-          </div>
-
-          <div class="col-md-4">
-            <div class="service-card h-100">
-              <img
-                src="https://unsplash.com"
-                alt="Cozy café table setting"
-              />
-              <div class="service-card-body">
-                <div class="service-number">03 / GUEST FEEDBACK</div>
-                <h3>Direct Contact Portal</h3>
-                <p>Have a catering inquiry or recipe request? Send us a validated message through our Contact page.</p>
-                <a href="contact.html" class="text-link">Contact Us &rarr;</a>
-              </div>
+            <div class="col-md-3">
+                <h3 class="footer-heading">Our Kitchen</h3>
+                <p class="footer-small">
+                    Discover recipes, explore ingredients,
+                    and find your next favorite dish.
+                </p>
             </div>
-          </div>
         </div>
-      </div>
-    </section>
+        <div class="footer-bottom">
+            <span>&copy; 2026 Brew Crew. All rights reserved.</span>
+            <span>Powered by <span>TheMealDB API</span></span>
+        </div>
+    </div>
+</footer>
 
-    <!-- Visit & Hours Section -->
-    <section id="visit-hours" class="visit-section section-padding">
-      <div class="container">
-        <div class="row align-items-center g-5">
-          <div class="col-lg-6">
-            <div class="eyebrow">
-              <span class="eyebrow-line"></span>
-              <span>PLAN YOUR VISIT</span>
+<!-- bootstrap javaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- our search API JavaScript -->
+<script src="search-api.js" defer></script>
+
+<!-- change search example based on search type -->
+<script>
+    (function () {
+        const searchType = document.getElementById("search-type");
+        const searchInput = document.getElementById("search-input");
+
+        searchType.addEventListener("change", function () {
+            if (searchType.value === "name") {
+                searchInput.placeholder = "Example: Chocolate cake...";
+            } else {
+                searchInput.placeholder = "Example: Cocoa...";
+            }
+        });
+    })();
+</script>
+
+here is the search api.js code:
+
+// 1. CONNECT TO THE SEARCH FORM
+
+const searchForm = document.getElementById("search-form");
+const searchInput = document.getElementById("search-input");
+const searchType = document.getElementById("search-type");
+const resultsContainer = document.getElementById("results-container");
+const statusMessage = document.getElementById("status-message");
+const searchButton = searchForm.querySelector('button[type="submit"]');
+
+
+// 2. THEMEALDB API ADDRESS
+
+const API_BASE = "https://www.themealdb.com/api/json/v1/1";
+
+
+// 3. LISTEN FOR A SEARCH
+
+searchForm.addEventListener("submit", async function(event) {
+
+    // Prevent the page from refreshing
+    event.preventDefault();
+
+    // Get what the user typed
+    const searchTerm = searchInput.value.trim();
+
+    // Check if the search box is empty
+    if (searchTerm === "") {
+        statusMessage.textContent = "Please enter a food name or ingredient.";
+        resultsContainer.innerHTML = "";
+        return;
+    }
+
+    // Show loading message
+    statusMessage.textContent = "Searching for delicious recipes...";
+    resultsContainer.innerHTML = "";
+
+    // Disable button while searching
+    searchButton.disabled = true;
+    searchButton.textContent = "Searching...";
+    try {
+
+// Check which search option the user selected
+        if (searchType.value === "name") {
+            await searchByName(searchTerm);
+        } else {
+            await searchByIngredient(searchTerm);
+        }
+    } catch (error) {
+        console.error("Search Error:", error);
+        statusMessage.textContent =
+            "Something went wrong. Please check your internet connection and try again.";
+    } finally {
+
+    // Enable the button again
+        searchButton.disabled = false;
+        searchButton.textContent = "Search";
+    }
+
+});
+
+// 4. SEARCH FOR MEALS BY NAME
+async function searchByName(searchTerm) {
+    const url = ${API_BASE}/search.php?s=${encodeURIComponent(searchTerm)};
+    const response = await fetch(url);
+    if (!response.ok) {
+        throw new Error("Unable to retrieve meal information.");
+    }
+    const data = await response.json();
+    const meals = data.meals || [];
+    if (meals.length === 0) {
+        statusMessage.textContent =
+            No meals found for "${searchTerm}". Try another search.;
+        return;
+    }
+    displayMeals(meals);
+}
+
+
+// 5. SEARCH FOR MEALS BY INGREDIENT
+async function searchByIngredient(searchTerm) {
+    const url = ${API_BASE}/filter.php?i=${encodeURIComponent(searchTerm)};
+    const response = await fetch(url);
+    if (!response.ok) {
+        throw new Error("Unable to retrieve ingredient information.");
+    }
+    const data = await response.json();
+    const meals = data.meals || [];
+    if (meals.length === 0) {
+        statusMessage.textContent =
+            No recipes found using "${searchTerm}". Try another ingredient.;
+        return;
+    }
+
+// Get full recipe information for each meal
+// The ingredient filter only returns basic information
+    const selectedMeals = meals.slice(0, 8);
+    const detailedMeals = await Promise.all(
+        selectedMeals.map(async function(meal) {
+            const detailResponse = await fetch(
+                ${API_BASE}/lookup.php?i=${encodeURIComponent(meal.idMeal)}
+            );
+            if (!detailResponse.ok) {
+                throw new Error("Unable to retrieve recipe details.");
+            }
+            const detailData = await detailResponse.json();
+            return detailData.meals ? detailData.meals[0] : null;
+        })
+    );
+    const validMeals = detailedMeals.filter(function(meal) {
+        return meal !== null;
+    });
+    if (validMeals.length === 0) {
+        statusMessage.textContent =
+            "We found some meals, but couldn't retrieve their recipe details.";
+        return;
+    }
+    displayMeals(validMeals);
+}
+// 6. DISPLAY MEALS ON THE WEBPAGE
+function displayMeals(meals) {
+    resultsContainer.innerHTML = "";
+    statusMessage.textContent =
+        Found ${meals.length} recipe(s). Explore your results below!;
+    meals.forEach(function(meal) {
+
+        // Collect the meal ingredients and measurements
+        const ingredients = [];
+        for (let i = 1; i <= 20; i++) {
+            const ingredient = meal[strIngredient${i}];
+            const measure = meal[strMeasure${i}];
+            if (ingredient && ingredient.trim() !== "") {
+                ingredients.push(
+                    ${escapeHTML(measure || "")} ${escapeHTML(ingredient)}
+                );
+            }
+        }
+        // Create a card for each meal
+        const mealCard = document.createElement("div");
+        mealCard.className = "col-md-6 col-lg-4";
+        mealCard.innerHTML = `
+            <div class="brew-card h-100">
+                <img
+                    src="${escapeHTML(meal.strMealThumb || "")}"
+                    alt="${escapeHTML(meal.strMeal)}"
+                    class="img-fluid rounded mb-3"
+                    style="width: 100%; height: 220px; object-fit: cover;"
+                >
+                <h3 class="h4">${escapeHTML(meal.strMeal)}</h3>
+                <p class="text-muted mb-2">
+                    ${escapeHTML(meal.strCategory || "Recipe")}
+
+                    ${meal.strArea ? " | " + escapeHTML(meal.strArea) : ""}
+                </p>
+                <details class="mt-3">
+                    <summary class="fw-bold">
+                        View Recipe Details
+                    </summary>
+                    <div class="mt-3">
+
+                        <h4 class="h6">Ingredients</h4>
+
+                        <ul>
+                            ${ingredients.map(item => <li>${item}</li>).join("")}
+                        </ul>
+
+                        <h4 class="h6 mt-3">Instructions</h4>
+
+                        <p>${escapeHTML(meal.strInstructions || "Instructions unavailable.")}</p>
+
+                    </div>
+                </details>
             </div>
-            <h2 class="section-title">Drop by for a cup or <em>brows
+        `;
+        resultsContainer.appendChild(mealCard);
+    });
+}
+
+// 7. PROTECT THE PAGE WHEN DISPLAYING API DATA
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, function(character) {
+        const characters = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        };
+        return characters[character];
+    });
+}
